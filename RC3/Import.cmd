@@ -1,2 +1,28 @@
-title Import %1
-nornir-build %1 ImportIDoc %2 -Min 0.004 -Max 0.99
+:begin  
+@echo off
+title Import %1 %3
+
+SET VOLUME=%1 
+IF %1=="" ( SET VOLUME=\\OpR-Marc-SYN2\Data\Volumes\RC3)
+IF /i %1 == RC3 ( 
+ SET VOLUME=\\OpR-Marc-SYN2\Data\Volumes\RC3
+)
+ 
+SET IMPORTDIR=%2
+IF %2 == "" ( SET IMPORTDIR=\\OpR-Marc-SYN3\Data\RawData\RC3 )
+IF /i %2 == DROPBOX ( SET IMPORTDIR=\\OpR-Marc-RC2\Data\Dropbox\TemXCopy\RC3 )
+IF /i %2 == RAWDATA ( SET IMPORTDIR=\\OpR-Marc-SYN3\Data\RawData\RC3 )
+
+SET SECTIONS=""
+IF not "%3" =="" (
+	SET SECTIONS=-Sections %3
+)
+
+echo Volume    = %VOLUME%
+echo ImportDir = %IMPORTDIR%
+echo Sections  = %3
+
+@echo on
+nornir-build %VOLUME% ImportIDoc %IMPORTDIR% -Min 0.004 -Max 0.99 %SECTIONS%
+:end
+
