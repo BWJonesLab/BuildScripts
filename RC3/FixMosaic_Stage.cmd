@@ -1,5 +1,5 @@
 title Mosaic
-nornir-build %1 MosaicNoTranslate -InputFilter Leveled -RegistrationDownsample 4 -InputTransform Prune -OutputTransform Grid -Channels TEM -Sections %2
+nornir-build %1 MosaicNoTranslate -InputFilter Leveled -RegistrationDownsample 4 -InputTransform Prune -OutputTransform Grid -Channels TEM -Sections %2  -MeshSize 11
 title Assemble
 nornir-build %1 Assemble -Channels TEM -Filters Leveled -Downsample 8,16,32 -NoInterlace -Transform Grid -Sections %2
 title MosaicReport
