@@ -16,7 +16,7 @@ echo Sections  = %SECTIONS%
 @echo on
 
 title Prune
-nornir-build %VOLUME% Prune -InputFilter Raw8 -Downsample 4 -Channels TEM -Threshold 2500.0 %SECTIONS%
+nornir-build %VOLUME% Prune -InputFilter Raw8 -Downsample 4 -Channels TEM -Threshold 2000.0 %SECTIONS%
 title Histogram
 nornir-build %VOLUME% Histogram -Filters Raw8 -InputTransform Prune -Downsample 4 -Channels TEM %SECTIONS%
 title AdjustContrast 
