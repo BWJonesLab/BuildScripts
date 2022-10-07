@@ -1,0 +1,6 @@
+[WinError 10054] An existing connection was forcibly closed by the remote host
+Traceback (most recent call last):
+  File "C:\Python310\lib\site-packages\nornir_shared-1.5.0-py3.10.egg\nornir_shared\console.py", line 256, in ListenLoop
+  File "C:\Python310\lib\site-packages\nornir_shared-1.5.0-py3.10.egg\nornir_shared\console.py", line 183, in ReadFromStream
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
