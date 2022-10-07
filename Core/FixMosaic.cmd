@@ -16,7 +16,7 @@ echo Sections  = %SECTIONS%
 @echo on
 
 title Mosaic
-nornir-build %VOLUME% Mosaic -InputFilter Leveled -RegistrationDownsample 4 -InputTransform Prune -OutputTransform Grid -Channels TEM -MinOverlap .025 %SECTIONS% -MeshSize 11
+nornir-build %VOLUME% Mosaic -InputFilter Leveled -RegistrationDownsample 4 -InputTransform Prune -OutputTransform Grid -Channels TEM -MinOverlap .01 %SECTIONS% -MeshSize 11 -MaxTranslateIterations 1 -RefineIterations 5 -ScaleWeightByFeatureScore -MinFeatureScore 0.35
 title Assemble
 nornir-build %VOLUME% Assemble -Channels TEM -Filters Leveled -Downsample 8,16,32 -NoInterlace -Transform Grid  %SECTIONS%
 title Report

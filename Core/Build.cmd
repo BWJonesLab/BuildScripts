@@ -16,13 +16,13 @@ echo Sections  = %SECTIONS%
 @echo on
 
 title Prune
-nornir-build %VOLUME% Prune -InputFilter Raw8 -Downsample 4 -Channels TEM -Threshold 2000.0 %SECTIONS%
+nornir-build %VOLUME% Prune -InputFilter Raw8 -Downsample 4 -Channels TEM -Threshold 2500.0 %SECTIONS%
 title Histogram
 nornir-build %VOLUME% Histogram -Filters Raw8 -InputTransform Prune -Downsample 4 -Channels TEM %SECTIONS%
 title AdjustContrast 
 nornir-build %VOLUME% AdjustContrast -InputFilter Raw8 -OutputFilter Leveled -InputTransform Prune -Channels TEM %SECTIONS%
 title Mosaic
-nornir-build %VOLUME% Mosaic -InputFilter Leveled -RegistrationDownsample 4 -InputTransform Prune -MinOverlap 0.05 -MeshSize 11 -CellArea 128 -OutputTransform Grid -Channels TEM %SECTIONS%
+nornir-build %VOLUME% Mosaic -InputFilter Leveled -RegistrationDownsample 4 -InputTransform Prune -MinOverlap 0.02 -MeshSize 11 -CellArea 128 -RefineIterations 5 -OutputTransform Grid -Channels TEM %SECTIONS%
 title Assemble 
 nornir-build %VOLUME% Assemble -Channels TEM -Filters Leveled -Downsample 8,16,32 -NoInterlace -Transform Grid %SECTIONS%
 title MosaicReport

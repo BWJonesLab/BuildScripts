@@ -12,4 +12,4 @@ SET DESTINATION=%2
 IF "%2" == "" ( SET DESTINATION=\\OpR-Marc-Syn3\Data\RawData\RC3 ) 
 IF /i "%2" == "RAWDATA" ( SET DESTINATION=\\OpR-Marc-SYN3\Data\RawData\RC3 )
 @echo on
-robocopy %SOURCE% %DESTINATION% /MOVE /J /E /XX /XN /XO /R:3 /W:1 /MT:8 /COPY:DATSO /DCOPY:DAT /XF ContrastOverrides.txt /LOG:Logs\%YYYYMMDD%_%HHMM%_Robocopy.txt
+robocopy %SOURCE% %DESTINATION% /MOVE /J /E /XX /XN /XO /R:3 /W:1 /MT:8 /COPY:DATSO /DCOPY:DAT /NP /XF ContrastOverrides.txt /LOG:Logs\%YYYYMMDD%_%HHMM%_Robocopy.txt
