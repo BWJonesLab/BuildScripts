@@ -11,8 +11,7 @@ IF /i "%1"=="RPC3Build" (
 )
  
 SET IMPORTDIR=%2
-IF "%2"=="" ( SET IMPORTDIR=\\OpR-Marc-SYN3\Data\RawData\RPC3 )
-IF /i "%2"=="DROPBOX" ( SET IMPORTDIR=\\OpR-Marc-RC2\Data\Dropbox\TemXCopy\RPC3 )
+IF "%2"=="" ( SET IMPORTDIR=\\OpR-Marc-RC2\Data\Dropbox\TemXCopy\RPC3 )
 IF /i "%2"=="RAWDATA" ( SET IMPORTDIR=\\OpR-Marc-SYN3\Data\RawData\RPC3 )
 
 SET SECTIONS=
