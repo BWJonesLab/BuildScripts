@@ -1,14 +1,35 @@
+:begin 
+@echo off
+
+SET VOLUME=%1 
+IF "%1"=="" ( SET VOLUME=\\OpR-Marc-SYN2\Data\Volumes\RPC2)
+IF /i "%1" == "RPC2" ( 
+ SET VOLUME=\\OpR-Marc-SYN2\Data\Volumes\RPC2
+)
+
+SET SECTIONS=
+IF not "%2" =="" (
+	SET SECTIONS=-Sections %2
+)
+
+echo Volume    = %VOLUME%
+echo Sections  = %SECTIONS%
+
+@echo on
+
 title Prune
-nornir-build %1 Prune -InputFilter Raw8 -Downsample 4 -Channels TEM -Threshold 10.0
+nornir-build %VOLUME% Prune -InputFilter Raw8 -Downsample 4 -Channels TEM -DefaultThreshold 2500.0 %SECTIONS%
 title Histogram
-nornir-build %1 Histogram -Filters Raw8 -InputTransform Prune -Downsample 4 -Channels TEM
+nornir-build %VOLUME% Histogram -Filters Raw8 -InputTransform Prune -Downsample 4 -Channels TEM %SECTIONS%
 title AdjustContrast 
-nornir-build %1 AdjustContrast -InputFilter Raw8 -OutputFilter Leveled -InputTransform Prune -Channels TEM
+nornir-build %VOLUME% AdjustContrast -InputFilter Raw8 -OutputFilter Leveled -InputTransform Prune -Channels TEM %SECTIONS%
 title Mosaic
-nornir-build %1 Mosaic -InputFilter Leveled -RegistrationDownsample 4 -InputTransform Prune -OutputTransform Grid -Channels TEM -Threshold 0.1
+nornir-build %VOLUME% Mosaic -InputFilter Leveled -RegistrationDownsample 4 -InputTransform Prune -MinOverlap 0.02 -MeshSize 11 -CellArea 128 -RefineIterations 5 -OutputTransform Grid -Channels TEM %SECTIONS%
 title Assemble 
-nornir-build %1 Assemble -Channels TEM -Filters Leveled -Downsample 8,16,32 -NoInterlace -Transform Grid
+nornir-build %VOLUME% Assemble -Channels TEM -Filters Leveled -Downsample 8,16,32 -NoInterlace -Transform Grid %SECTIONS%
 title MosaicReport
-nornir-build %1 MosaicReport -PruneFilter Raw8 -ContrastFilter Raw8 -AssembleFilter Leveled -AssembleDownsample 16 -Output MosaicReport
+nornir-build %VOLUME% MosaicReport -PruneFilter Raw8 -ContrastFilter Raw8 -AssembleFilter Leveled -AssembleDownsample 16 -Output MosaicReport
 title CreateVikingXML
-nornir-build %1 CreateVikingXML -OutputFile Mosaic
+nornir-build %VOLUME% CreateVikingXML -OutputFile Mosaic
+
+:end

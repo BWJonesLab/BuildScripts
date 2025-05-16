@@ -1,9 +1,9 @@
 :begin
 @echo off
 SET VOLUME=%1 
-IF %1=="" ( SET VOLUME=\\OpR-Marc-SYN2\Data\Volumes\RC3)
+IF %1=="" ( SET VOLUME=\\storage2.connectomes.utah.edu\Data\Volumes\RC3)
 IF /i %1 == RC3 ( 
- SET VOLUME=\\OpR-Marc-SYN2\Data\Volumes\RC3
+ SET VOLUME=\\storage2.connectomes.utah.edu\Data\Volumes\RC3
 )
 @echo on
 
@@ -16,13 +16,13 @@ nornir-build %VOLUME% AssembleStosOverlays -StosGroup StosBrute -Downsample 64 -
 title SelectBestRegistrationChain
 nornir-build %VOLUME% SelectBestRegistrationChain -StosGroup StosBrute -Downsample 64 -InputStosMap PotentialRegistrationChain -OutputStosMap FinalStosMap
 title RefineSectionAlignment
-nornir-build %VOLUME% RefineSectionAlignment -InputGroup StosBrute -InputDownsample 64 -OutputGroup Grid -OutputDownsample 32 -Filter Leveled -UseMasks
+nornir-build %VOLUME% RefineSectionAlignment -InputGroup StosBrute -InputDownsample 64 -OutputGroup Grid -OutputDownsample 32 -Filter Leveled -Spacing 512 -CellArea 1024 -Iterations 5 -MaxTravelForFinalization 2 -MinUnmaskedCellArea 0.24
 title AssembleStosOverlays
 nornir-build %VOLUME% AssembleStosOverlays -StosGroup Grid -Downsample 32 -StosMap FinalStosMap
 title CreateVikingXML
 nornir-build %VOLUME% CreateVikingXML -StosGroup Grid32 -StosMap FinalStosMap -OutputFile Grid32
 title RefineSectionAlignment
-nornir-build %VOLUME% RefineSectionAlignment -InputGroup Grid -InputDownsample 32 -OutputGroup Grid -OutputDownsample 16 -Filter Leveled -UseMasks
+nornir-build %VOLUME% RefineSectionAlignment -InputGroup Grid -InputDownsample 32 -OutputGroup Grid -OutputDownsample 16 -Filter Leveled -CellArea 256 -Spacing 192 -MinUnmaskedCellArea 0.49 -Iterations 5
 title SliceToVolume
 nornir-build %VOLUME% SliceToVolume -Downsample 16 -InputGroup Grid -OutputGroup SliceToVolume
 title ScaleVolumeTransforms

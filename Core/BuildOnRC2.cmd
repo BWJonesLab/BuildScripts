@@ -1,0 +1,33 @@
+:begin 
+@echo off
+
+SET INVESTIGATOR=%1
+
+SET VOLUME= \\OpR-Marc-RC2\Data\Volumes\%INVESTIGATOR%
+
+SET SECTIONS=
+IF not "%2" =="" (
+	SET SECTIONS=-Sections %2
+)
+
+echo Volume    = %VOLUME%
+echo Sections  = %SECTIONS%
+
+@echo on
+
+title Prune
+nornir-build %VOLUME% Prune -InputFilter Raw8 -Downsample 4 -Channels TEM -DefaultThreshold 2500.0 %SECTIONS%
+title Histogram
+nornir-build %VOLUME% Histogram -Filters Raw8 -InputTransform Prune -Downsample 4 -Channels TEM %SECTIONS%
+title AdjustContrast 
+nornir-build %VOLUME% AdjustContrast -InputFilter Raw8 -OutputFilter Leveled -InputTransform Prune -Channels TEM %SECTIONS%
+title Mosaic
+nornir-build %VOLUME% Mosaic -InputFilter Leveled -RegistrationDownsample 4 -InputTransform Prune -MinOverlap 0.02 -MeshSize 11 -CellArea 128 -RefineIterations 5 -OutputTransform Grid -Channels TEM %SECTIONS%
+title Assemble 
+nornir-build %VOLUME% Assemble -Channels TEM -Filters Leveled -Downsample 8,16,32 -NoInterlace -Transform Grid %SECTIONS%
+title MosaicReport
+nornir-build %VOLUME% MosaicReport -PruneFilter Raw8 -ContrastFilter Raw8 -AssembleFilter Leveled -AssembleDownsample 16 -Output MosaicReport
+title CreateVikingXML
+nornir-build %VOLUME% CreateVikingXML -OutputFile Mosaic
+
+:end

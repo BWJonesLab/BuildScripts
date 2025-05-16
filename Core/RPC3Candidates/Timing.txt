@@ -1,9 +1,0 @@
-2022-08-11 15:36:54	(Thu 08/11/22 09:36AM Mountain Daylight Time)
-	Assemble :  0 days 00:00:00.02022-08-11 15:36:58	(Thu 08/11/22 09:36AM Mountain Daylight Time)
-	MosaicReport :  0 days 00:00:00.02022-08-11 15:37:43	(Thu 08/11/22 09:37AM Mountain Daylight Time)
-	MosaicNoTranslate :  0 days 00:00:00.152022-08-11 15:37:46	(Thu 08/11/22 09:37AM Mountain Daylight Time)
-	Assemble :  0 days 00:00:00.152022-08-11 15:37:49	(Thu 08/11/22 09:37AM Mountain Daylight Time)
-	MosaicReport :  0 days 00:00:00.152022-08-11 15:38:07	(Thu 08/11/22 09:38AM Mountain Daylight Time)
-	MosaicNoTranslate :  0 days 00:00:00.152022-08-11 15:38:10	(Thu 08/11/22 09:38AM Mountain Daylight Time)
-	Assemble :  0 days 00:00:00.92022-08-11 15:38:13	(Thu 08/11/22 09:38AM Mountain Daylight Time)
-	MosaicReport :  0 days 00:00:00.15

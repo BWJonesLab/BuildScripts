@@ -2,9 +2,8 @@
 @echo off
 SET VOLUME=%1 
 IF "%1"=="" ( SET VOLUME=\\OpR-Marc-SYN2\Data\Volumes\RC3)
-IF /i "%1"=="RC3" ( 
- SET VOLUME=\\OpR-Marc-SYN2\Data\Volumes\RC3
-)
+IF /i "%1"=="RC3" ( SET VOLUME=\\OpR-Marc-SYN2\Data\Volumes\RC3)
+IF /i "%1"=="RC2" ( SET VOLUME=\\internal.connectomes.utah.edu\Data\Volumes\RC2)
 IF /i "%1"=="RC3Build" ( 
  SET VOLUME=D:\Volumes\RC3
 )

@@ -19,4 +19,4 @@ IF not "%2" =="" (
 @title AssembleTiles %2
 nornir-build %VOLUME% AssembleTiles -Channels TEM -Filters Leveled -Transform Grid -Shape 1024 %SECTIONS%
 @title CreateVikingXML %2
-nornir-build %VOLUME% CreateVikingXML -OutputFile SliceToVolume -StosGroup SliceToVolume1 -StosMap SliceToVolume
+nornir-build %VOLUME% CreateVikingXML -OutputFile Mosaic

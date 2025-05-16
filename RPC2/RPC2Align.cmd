@@ -5,11 +5,11 @@ REM nornir-build %1 AssembleStosOverlays -StosGroup StosBrute -Downsample 32 -St
 title SelectBestRegistrationChain
 nornir-build %1 SelectBestRegistrationChain -StosGroup StosBrute -Downsample 32 -InputStosMap PotentialRegistrationChain -OutputStosMap FinalStosMap
 title RefineSectionAlignment
-nornir-build %1 RefineSectionAlignment -InputGroup StosBrute -InputDownsample 32 -OutputGroup Grid -OutputDownsample 16 -Filter Leveled -UseMasks
+nornir-build %1 RefineSectionAlignment -InputGroup StosBrute -InputDownsample 32 -OutputGroup Grid -OutputDownsample 16 -Filter Leveled -MinUnmaskedCellArea 0.49 -MinAlignOverlap 0.25 -Iterations 5 
 title AssembleStosOverlays
 REM nornir-build %1 AssembleStosOverlays -StosGroup Grid -Downsample 16 -StosMap FinalStosMap
 title RefineSectionAlignment
-nornir-build %1 RefineSectionAlignment -InputGroup Grid -InputDownsample 16 -OutputGroup Grid -OutputDownsample 8 -Filter Leveled -UseMasks
+nornir-build %1 RefineSectionAlignment -InputGroup Grid -InputDownsample 16 -OutputGroup Grid -OutputDownsample 8 -Filter Leveled -CellArea 512 -Spacing 256 -MinUnmaskedCellArea 0.49 -MinAlignOverlap 0.25 -AngleRange 0 -Iterations 10
 title SliceToVolume
 nornir-build %1 SliceToVolume -Downsample 8 -InputGroup Grid -OutputGroup SliceToVolume
 title ScaleVolumeTransforms

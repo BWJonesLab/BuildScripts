@@ -3,7 +3,7 @@
 title Import %1
 
 SET INVESTIGATOR=%1
-SET DROPBOX=\\OpR-Marc-RC2\Dropbox\TEMXCopy
+SET DROPBOX=\\OpR-Marc-SYN4\DROPBOX\TEMXCopy
 
 SET VOLUME= \\OpR-Marc-SYN1\Data\Volumes\%INVESTIGATOR%
 
