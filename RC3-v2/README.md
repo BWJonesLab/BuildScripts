@@ -9,7 +9,7 @@ This file holds commands, reasons and resume steps only; the volume's own `VOLUM
 `nornir-build <volume> ImportIDoc <local copy of one raw section>`, one section per run.
 - Raw sections are copied to local disk first and imported from there. Reason: four lanes reading the network share in place gave 24 MB/s in total; copying with 16 streams gave about 272 MB/s.
 - Gain-first quantized import is the default; no flag is needed.
-- Quantized sections get no Leveled filter and no `AdjustContrast`. Reason: the quantized values must stay as imported.
+- Quantized tiles get no `AdjustContrast`, so the quantized values stay as imported. The assembled images are adjusted into a `Leveled` filter that holds only assembled images (`AdjustAssembledContrast -InputFilter Quantized -OutputFilter Leveled -Downsample 16,32`), and alignment runs on `Leveled`.
 
 ## 2. Prune
 
